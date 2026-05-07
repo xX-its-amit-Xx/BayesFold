@@ -1,0 +1,8 @@
+{
+  "wildtype": "SAIERGCNMTLYALND",
+  "alphabet": "ACDEFGHIKLMNPQRSTVWY",
+  "n_variants": 500,
+  "n_pairwise_terms": 4112,
+  "noise_model": "heteroskedastic",
+  "seed": 1729
+}

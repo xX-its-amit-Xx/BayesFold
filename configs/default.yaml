@@ -1,0 +1,60 @@
+# BayesFold default configuration.
+# All experiments are reproducible from this single file.
+
+experiment:
+  name: "default_inference"
+  output_dir: "outputs"
+  seed: 1729
+
+# ---------------------------------------------------------------
+# Synthetic protein fitness landscape
+# ---------------------------------------------------------------
+simulator:
+  sequence_length: 16
+  alphabet: "ACDEFGHIKLMNPQRSTVWY"     # standard 20 amino acids
+  n_variants: 500
+  max_mutations: 3                     # variants carry up to k mutations
+  additive_effect_scale: 0.6           # std-dev of per-site mutation effects
+  epistasis_fraction: 0.10             # fraction of pairs with non-zero epistasis
+  epistasis_scale: 0.4                 # std-dev of epistatic interactions
+  noise_model: "heteroskedastic"       # one of: gaussian, heteroskedastic
+  noise_sigma: 0.20                    # baseline measurement noise
+  noise_sigma_floor: 0.05              # minimum noise for heteroskedastic model
+  wildtype_fitness: 0.0
+
+# ---------------------------------------------------------------
+# Bayesian inference engine
+# ---------------------------------------------------------------
+inference:
+  model: "additive"                    # additive | additive_pairwise
+  sampler: "hmc"                       # metropolis_hastings | hmc
+  n_chains: 4
+  n_iter: 1500
+  burn_in: 300
+  thinning: 1
+  proposal_scale: 0.015                # used only by metropolis_hastings
+  step_size: 0.005                     # HMC leapfrog step
+  n_leapfrog: 20                       # HMC leapfrog steps per proposal
+  prior_scale: 1.0                     # std-dev of zero-mean Gaussian prior
+  observation_sigma: null              # null = use per-variant sigma when present
+
+# ---------------------------------------------------------------
+# Baselines for benchmarking
+# ---------------------------------------------------------------
+baselines:
+  ridge_alpha: 1.0
+  neural_net:
+    hidden_dim: 64
+    n_layers: 2
+    epochs: 200
+    lr: 0.005
+    weight_decay: 1.0e-4
+
+# ---------------------------------------------------------------
+# Visualization / reporting
+# ---------------------------------------------------------------
+visualization:
+  save_figures: true
+  figure_dir: "outputs/figures"
+  dpi: 140
+  show: false
